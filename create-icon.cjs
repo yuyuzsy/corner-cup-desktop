@@ -11,112 +11,92 @@ const surface=n=>Array.from({length:n},()=>Array(n).fill('.'));
 function emblem(){
  const pixels=surface(32);
  const row=(x,y,n,k)=>pixels[y].fill(k,x,x+n);
+ // Center the porcelain on the saucer. Leave the right margin for the handle.
  function tile(x,y,rows,mirror=false){
   rows.forEach((s,j)=>[...s].forEach((k,i)=>{
    if(k===' ')return;
    pixels[y+j][x+i]=k;
-   if(mirror)pixels[y+j][31-x-i]=k;
+   if(mirror)pixels[y+j][27-x-i]=k;
   }));
  }
- // Shallow celadon saucer, a dark foot line and a reflected rim.
- tile(2,24,[
-  '     xxxxxxxxx',
-  '  xxxillllllll',
-  ' xiwiiiiiiiiii',
-  'xlliiiiiiiiiii',
-  'xgssllllllllll',
-  ' xxggsssssssss',
-  '   xxxgggggggg',
-  '      xxxxxxxx'
+ tile(0,24,[
+ '      xxxxxxxx',
+ '   xxxiiilllll',
+ ' xxwwiiiiiiiii',
+ 'xwllllliiiiiii',
+ 'xgssllllllllll',
+ ' xxggsssssssss',
+ '   xxxgggggggg',
+ '      xxxxxxxx'
  ],true);
- // Headband and its fabric binding.
- tile(2,0,[
- '         xxxxx',
- '      xxxhhppp',
- '    xxhppprrrr',
- '   xhpprrxxxxx',
- '  xhprxxx     ',
- ' xhprx        ',
- ' xprx         ',
- 'xhpdx         ',
- 'xprx          ',
- 'xprx          ',
- 'xdrx          ',
- 'xdrx          ',
- 'xxx           '
- ],true);
- // Ceramic bowl and foot.
+ // Warm, stepped wisps of steam and a rising heart.
+ tile(6,1,['  a',' af','af ','af ',' af',' a '],true);
+ tile(11,0,[' xx xx','xhxxpx','xprrdx',' xrdx ','  xx  ']);
+ tile(23,12,[
+  ' xxxxxx',
+  ' xwmmmmx',
+  ' xfaafmmx',
+  ' xxxxxfmx',
+  '     xtmx',
+  '     xtmx',
+  '     xamx',
+  '    xafmx',
+  '   xafmx',
+  ' xxafmmx',
+  'xafmmxx',
+  'xtxxx'
+ ]);
+ // Round belly with a glazed foot.
  for(let y=10;y<=27;y++){
-  const l=y<20?4:y<23?5:y<24?6:y<25?7:y<26?8:10;
-  const n=32-2*l;
+  const l=y<20?2:y<22?3:y<24?4:y<25?5:y<26?7:9;
+  const n=28-2*l;
   row(l,y,n,'x');
   if(y===27)continue;
   row(l+1,y,n-2,'t');row(l+1,y,n-3,'a');
   if(y<=24)row(l+1,y,n-4,'f');
   if(y<=22)row(l+1,y,n-6,'m');
  }
- row(10,25,11,'t');row(11,26,10,'m');
- tile(5,5,[
- ' xx        ',
- 'xwmx       ',
- 'xwmmx      ',
- 'xwphmx     ',
- 'xwppmxxxxxx',
- 'xmmmmmwwwww',
- 'xmmwwwwwwww',
- 'xwwwwwwwwww',
- 'xwmmmmmmmmm'
+ row(8,25,11,'t');row(10,26,8,'m');
+ // Two small ears grow out of the lip, around a wide oval of espresso.
+ tile(2,6,[
+ ' xx         ',
+ 'xwmx    xxxx',
+ 'xwhmxxxxwwww',
+ 'xwpmmwwwoooo',
+ 'xwmmwooooooo',
+ 'xmwobbbbbbbb',
+ 'xmwobbbbcccc',
+ 'xmmwoccccccc',
+ 'xwmmwwtttttt',
+ 'xwmmmmwwwwww',
+ 'xwmmmmffffff'
  ],true);
- // Espresso crema and a tiny heart of steamed milk.
- tile(6,9,[
- '     xxxxx',
- '   xxwwwww',
- '  xwwooooo',
- ' mwobbbbbb',
- ' mwobbcccc',
- '  motttttt',
- '   mmfffff',
- '     fffff'
- ],true);
- tile(12,11,['bwwbbwwb','bwwwwwwb','ccwwwwcc','tttwwttt']);
- // Face and blush.
- tile(7,17,['   xx','   wx','   xx','hpp  ',' pp  '],true);
- tile(12,19,['   oo   ','x  xx  x',' xx  xx ']);
- // Soft ear pads with gold enamel hearts.
- tile(0,12,[
-  '  xxx  ',
-  ' xxprxx',
-  'xhppprx',
-  'xwppprx',
-  'xpyyyrx',
-  'xpyyyrx',
-  'xrryrdx',
-  'xrrrddx',
-  ' xdddx ',
-  '  xxx  '
- ],true);
- tile(1,16,['yry','yyy',' y '],true);
+ row(23,14,2,'a');row(23,15,2,'a');row(23,16,2,'a');
+ tile(10,10,['bwwbbwwb','bwwwwwwb','ccwwwwcc','cccmmccc']);
+ tile(3,17,['w   xx','w   wx','    xx','  hpp ','   pp ']);
+ tile(19,17,['xx','xw','xx',' pph',' pp']);
+ tile(10,19,['   oo   ','x  xx  x',' xx  xx ']);
  return pixels;
 }
 // Optical-size drawing. A one-pixel eye highlight would erase the face here.
 function tray(){
  return [
- '     xxxxxx     ',
- '   xxhrrrrhxx   ',
- '  xpxxxxxxxxpx  ',
- ' xrx        xrx ',
- ' xpmx      xmpx ',
- ' xxmmxxxxxxmmxx ',
- ' xmxbbmbbmbbxmx ',
- 'xxmmbbbmmbbbmmxx',
- 'xpxmmmmmmmmmmxpx',
- 'xrxmmxmmmmxmmxrx',
- 'xpxmpxmmmmxpmxpx',
- ' xxmmxmmmmxmaxx ',
- '  xxmmxxxxmaxx  ',
- ' xllxxxxxxxxllx ',
- '  xxgssssssgxx  ',
- '    xxxxxxxx    '
+ '   a    a       ',
+ '  af    fa      ',
+ ' x a    a x     ',
+ 'xmx xxxx xmx    ',
+ 'xmmxwwwwxmmx    ',
+ 'xmobmbbmbomx    ',
+ 'xmbbbmmbbbmxxxx ',
+ 'xmmccccccmmxmmmx',
+ 'xmmxmmmmxmmx xmx',
+ 'xmpxmmmmxpmx xmx',
+ ' xmmmxxmmmxamxx ',
+ ' xmmxmmxmmxxx   ',
+ '  xxmffmxx      ',
+ 'xillxxxxllix    ',
+ 'xgssssssssgx    ',
+ ' xxxxxxxxxx     '
  ].map(s=>[...s.replaceAll(' ','.')]);
 }
 const color=k=>Buffer.from(palette[k]+(k==='.'?'':'ff'),'hex');
@@ -168,4 +148,3 @@ save('cup.ico',ico(icons));
 save('cup.svg',svg(big));
 save('cup.png',icons.at(-1)[1]);
 save('tray.ico',ico(icons.filter(([n])=>n<=32)));
-

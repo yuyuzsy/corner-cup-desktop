@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="ui/cup.png" width="128" height="128" alt="戴耳机的猫耳咖啡杯">
+  <img src="ui/cup.png" width="128" height="128" alt="冒着热气的猫耳咖啡杯">
 </p>
 
 <h1 align="center">街角一杯</h1>
