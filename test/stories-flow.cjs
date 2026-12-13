@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 exports.run=async ({app,win,getState,send,save,root,E,profile,mini,command})=>{
- const out=path.resolve(root,'../../outputs/v0.18.0-checks/熟客故事');
+ const out=path.resolve(root,'../../outputs/v0.18.1-checks/熟客故事');
  fs.mkdirSync(out,{recursive:true});
  const s=getState(),wait=ms=>new Promise(r=>setTimeout(r,ms)),run=code=>win.webContents.executeJavaScript(code);
  let fixed;

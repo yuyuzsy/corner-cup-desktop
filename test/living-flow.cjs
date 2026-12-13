@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 exports.run=async function({app,win,E,getState,send,save,root}){
- const out=path.resolve(root,'../../outputs/v0.18.0-checks/像素小店');fs.mkdirSync(out,{recursive:true});
+ const out=path.resolve(root,'../../outputs/v0.18.1-checks/像素小店');fs.mkdirSync(out,{recursive:true});
  const s=getState(),run=code=>win.webContents.executeJavaScript(code),wait=ms=>new Promise(r=>setTimeout(r,ms)),checks=[];
  let fixed;
  async function capture(name){await wait(180);fs.writeFileSync(path.join(out,name+'.png'),(await win.webContents.capturePage(undefined,{stayHidden:true})).toPNG());}

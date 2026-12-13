@@ -2,9 +2,13 @@
   <img src="ui/cup.png" width="128" height="128" alt="冒着热气的猫耳咖啡杯">
 </p>
 
-<h1 align="center">街角一杯</h1>
+<h1 align="center">街角一杯 · Corner Cup</h1>
 <p align="center">一间会自己营业的像素咖啡店，也是一只可以放在桌面上的专注钟。</p>
-<p align="center">Windows x64 · Electron · v0.18.0</p>
+<p align="center">Windows x64 · Electron · v0.18.1 · 中文 / English</p>
+
+[English quick start](QUICKSTART.txt) · Run `npm run start:en` or open **Corner Cup.exe**. Switch languages in **Settings → Language**.
+
+中英文入口共用同一家店，各自记住语言偏好。运行中可以直接在「设置 → Language」切换。若换用另一个启动程序，请先保存并退出当前窗口。
 
 ## 第一次开店
 
@@ -27,9 +31,11 @@ npm start
 | `npm test` | 运行经营、存档、时钟、故事和图标测试 |
 | `npm run test:visual` | 在独立测试档中运行 Electron 窗口交互测试 |
 | `npm run icons` | 从像素稿生成应用、托盘、SVG 和 PNG 图标 |
-| `npm run package` | 生成 Windows x64 便携版 |
+| `npm run package` | 生成 Windows x64 中文便携版 |
+| `npm run package:en` | 生成英文便携版，输出目录以 `-en` 结尾 |
+| `npm run test:english` | 用独立测试档检查英文界面和双向切换 |
 
-打包结果位于 `../../outputs/desktop-companion-v0.18.0/CornerCup-win32-x64/`。请保留整个文件夹，双击「街角一杯.exe」启动。
+打包结果位于 `../../outputs/desktop-companion-v0.18.1/CornerCup-win32-x64/`。请保留整个文件夹，双击「街角一杯.exe」启动。
 
 ## 存档和升级
 

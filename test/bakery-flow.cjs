@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 exports.run=async function({app,win,E,getState,send,save,root}){
- const s=getState(),out=path.resolve(root,'../../outputs/v0.18.0-checks/烘焙近景');fs.mkdirSync(out,{recursive:true});
+ const s=getState(),out=path.resolve(root,'../../outputs/v0.18.1-checks/烘焙近景');fs.mkdirSync(out,{recursive:true});
  const checks=[],wait=ms=>new Promise(r=>setTimeout(r,ms)),run=code=>win.webContents.executeJavaScript(code);
  const check=(name,value)=>{assert(value,name);checks.push(name);};
  async function click(selector){await run(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'nearest'})`);await wait(60);const r=await run(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Missing ${selector}');e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return{top:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,200),x:r.x+r.width/2,y:r.y+r.height/2,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===e}})()`);assert(r.hit,selector+'被遮挡 '+JSON.stringify(r));win.webContents.sendInputEvent({type:'mouseMove',x:Math.round(r.x),y:Math.round(r.y)});win.webContents.sendInputEvent({type:'mouseDown',x:Math.round(r.x),y:Math.round(r.y),button:'left',clickCount:1});win.webContents.sendInputEvent({type:'mouseUp',x:Math.round(r.x),y:Math.round(r.y),button:'left',clickCount:1});await wait(100);}

@@ -34,5 +34,5 @@ export function detailedItemArt(kind,options={}){
  const key=normalized(kind,options),wh=size(key);if(!wh||!frames[key])return null;
  const [w,h]=wh,k=28/Math.max(w,h),parts=[];
  compose(key,w,h,{snack:'cookie',...options},(id,x,y,ww,hh)=>{const [m,sx,sy,sw,sh]=frames[id];parts.push(`<svg x="${x}" y="${y}" width="${ww}" height="${hh}" viewBox="${sx} ${sy} ${sw} ${sh}" preserveAspectRatio="none"><image href="assets/${m.file}" width="${m.w}" height="${m.h}" style="image-rendering:pixelated"/></svg>`);});
- return `<svg class="pixel-art" data-art-version="0.18.0" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g transform="translate(${(32-w*k)/2} ${(32-h*k)/2}) scale(${k})">${parts.join('')}</g></svg>`;
+ return `<svg class="pixel-art" data-art-version="0.18.1" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g transform="translate(${(32-w*k)/2} ${(32-h*k)/2}) scale(${k})">${parts.join('')}</g></svg>`;
 }

@@ -1,3 +1,4 @@
+import {localize} from './i18n.mjs';
 import {countdown,remaining,localTime,running,lengths,breaks} from '../clock.mjs';
 const $=id=>document.getElementById(id);
 const glyphs=[
@@ -28,7 +29,7 @@ export function focusHeader(){
 function render(){
  if(!f)return;
  const on=quiet(),at=Date.now(),left=remaining(f,at),paused=f.deadline===null,done=f.phase==='done';
- const key=[f.phase,paused,on,confirmUntil>at,Math.ceil(left/1000),f.work,f.cups,f.minutes,document.body.classList.contains('previewing')].join('|');
+ const key=[document.documentElement.lang,f.phase,paused,on,confirmUntil>at,Math.ceil(left/1000),f.work,f.cups,f.minutes,document.body.classList.contains('previewing')].join('|');
  if(key===lastDraw)return;
  lastDraw=key;
  const launch=$('focus-launch');
@@ -36,7 +37,7 @@ function render(){
  launch.querySelector('span').textContent=f.phase==='idle'?'专注':done?'再来':countdown(left);
  launch.title=f.phase==='idle'?'开始 '+f.work+' 分钟专注 · 在设置中调整时长':done?'查看本轮记录':'返回番茄钟';
  launch.setAttribute('aria-label',launch.title);
- $('focus-bar').hidden=!on;
+ localize(launch);$('focus-bar').hidden=!on;
  document.body.classList.toggle('focusing',on);
  $('scene').inert=on;
  if(!on)return;
@@ -54,7 +55,7 @@ function render(){
  $('focus-end').hidden=done;
  $('focus-end').textContent=confirm?'确定？':rest?'跳过':'结束';
  $('focus-end').title=rest?'跳过本次休息':'结束本轮，不计入完成次数';
- $('focus-shop').title=done?'回到小店':'回到小店，计时继续';
+ $('focus-shop').title=done?'回到小店':'回到小店，计时继续';localize($('focus-bar'));
 }
 export function syncFocus(next){
  if(next.phase!==f?.phase){

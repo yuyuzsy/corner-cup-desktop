@@ -1,6 +1,6 @@
 {
   "name": "corner-cup-companion",
-  "version": "0.18.0",
+  "version": "0.18.1",
   "private": true,
   "description": "街角一杯 · Windows 桌面放置陪伴原型",
   "main": "main.cjs",
@@ -11,7 +11,10 @@
     "icons": "node create-icon.cjs",
     "test": "node --test test/*.test.mjs",
     "package": "node package.cjs",
-    "test:visual": "electron . --test-profile=../../outputs/qa-v0180 --qa-check"
+    "package:en": "node package.cjs --english",
+    "start:en": "electron . --english",
+    "test:english": "electron . --english --test-profile=../../outputs/qa-v0181-English --qa-check --qa-english",
+    "test:visual": "electron . --test-profile=../../outputs/qa-v0181 --qa-check"
   },
   "devDependencies": {
     "electron": "45.7.0",

@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 exports.run=async ({app,win,getState,send,root,profile,E})=>{
- const out=path.resolve(root,'../../outputs/v0.18.0-checks/座位');
+ const out=path.resolve(root,'../../outputs/v0.18.1-checks/座位');
  const s=getState(),wait=ms=>new Promise(r=>setTimeout(r,ms));
  const {place}=require('../window-layout.cjs');
  const run=code=>win.webContents.executeJavaScript(code);

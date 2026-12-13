@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const L=require('../window-layout.cjs');
 exports.run=async function({app,win,E,getState,send,save,profile,root}){
- const out=path.resolve(root,'../../outputs/v0.18.0-checks');fs.mkdirSync(out,{recursive:true});const checks=[],sizes=[],run=code=>win.webContents.executeJavaScript(code),wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const out=path.resolve(root,'../../outputs/v0.18.1-checks');fs.mkdirSync(out,{recursive:true});const checks=[],sizes=[],run=code=>win.webContents.executeJavaScript(code),wait=ms=>new Promise(r=>setTimeout(r,ms));
  const check=(name,ok)=>{assert(ok,name);checks.push(name);};
  async function capture(name){await wait(150);const im=await win.webContents.capturePage(undefined,{stayHidden:true});fs.writeFileSync(path.join(out,name+'.png'),im.toPNG());}
  async function rect(selector){return run(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Missing '+${JSON.stringify(selector)});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,h:r.height}})()`);}

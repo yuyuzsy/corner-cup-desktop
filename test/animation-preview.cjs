@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 exports.run=async function({app,win,E,getState,send,root}){
- const out=path.resolve(root,'../../outputs/v0.18.0-checks/动作');fs.mkdirSync(out,{recursive:true});
+ const out=path.resolve(root,'../../outputs/v0.18.1-checks/动作');fs.mkdirSync(out,{recursive:true});
  const s=getState(),wait=ms=>new Promise(r=>setTimeout(r,ms)),run=code=>win.webContents.executeJavaScript(code);
  Object.assign(s,E.newStore());s.cash=10000;s.paused=true;s.seconds=120;s.fraction=0;s.settings.guidance9={welcome:true,reward:true,brew:true,shop:true,skipped:true};
  for(const id of ['display','sandwich','takeaway','prep'])E.purchase(s,id);s.shop.owned.push('cushion_moss');s.shop.equipped.seat='cushion_moss';send();await wait(1000);
@@ -39,7 +39,7 @@ exports.run=async function({app,win,E,getState,send,root}){
     if(kind==='转身'){const turn=motionPlan(v).parts.find(p=>p.kind==='turn');s.seconds=100+turn.start-.35+t;}
     else if(kind==='落座'){s.seconds=100-.35+t;if(t<.35){v.phase='walkSeat';v.phaseStart=100-duration(route(v));}}
     else{s.seconds=100+t;}
-    s.visitors=[v];updateScene(s,'full',true);g.fillStyle='#f6e2bd';g.fillRect(0,0,c.width,c.height);g.fillStyle='#684532';g.font='24px Pixel12';g.fillText('v0.18.0 · '+({lin:'林阿姨',chen:'程书安',yu:'余小雨'}[guest])+' · '+kind,18,30);g.drawImage(actual,0,48,c.width,600);await new Promise(r=>setTimeout(r,40));
+    s.visitors=[v];updateScene(s,'full',true);g.fillStyle='#f6e2bd';g.fillRect(0,0,c.width,c.height);g.fillStyle='#684532';g.font='24px Pixel12';g.fillText('v0.18.1 · '+({lin:'林阿姨',chen:'程书安',yu:'余小雨'}[guest])+' · '+kind,18,30);g.drawImage(actual,0,48,c.width,600);await new Promise(r=>setTimeout(r,40));
    }
    rec.stop();await done;stream.getTracks().forEach(t=>t.stop());return await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(new Blob(chunks,{type:'video/webm'}));});})()`);
   fs.writeFileSync(path.join(out,'05-小店转身落座起身.webm'),Buffer.from(video.split(',')[1],'base64'));send();

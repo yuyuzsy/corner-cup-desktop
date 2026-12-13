@@ -1,0 +1,28 @@
+CORNER CUP    v0.18.1    Windows x64
+
+Extract the entire folder and open Corner Cup.exe. If another version is
+already running, save and quit it first. You can also switch languages in
+Settings > Language. Both launchers use the same local café. Each remembers
+your preferred language separately.
+
+YOUR FIRST CUP
+The café runs on its own. Tap Brew to make Auntie Lin a light iced coffee.
+Hold to pour or drag the milk slider. Taste the drink, name it and list it.
+Open Staff to teach Yang or Yu your recipe. Training takes 90 seconds.
+The chalkboard shows your signature. You can change it under Menu.
+
+LITTLE MOMENTS
+Tap the jar for tips and parcels for gifts. Open Journal > Regulars to see
+who came back for your drink. Try a pastry pairing or preview décor in Shop.
+Prices and earnings use the same ¥ amounts in both languages.
+
+FOCUS TIME
+Click Focus to start the timer. Use the down arrow to turn the café into
+a tiny cup clock. Drag the cup to move it. Right-click for timer controls.
+Click the cup to return to the café. Change durations in Settings.
+
+YOUR SAVE
+Progress is saved on this computer under %APPDATA%\CornerCupCompanion.
+Keep that folder if you move the game. Your café stays open in the tray.
+Right-click the tray icon to reopen or save and quit. On your next visit,
+the café can catch up on up to two hours of sales.

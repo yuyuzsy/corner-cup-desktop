@@ -4,7 +4,7 @@ const {pathToFileURL}=require('node:url');
 const entry=pathToFileURL(path.join(__dirname,'ui','mini.html')).href;
 const {cupBounds,place}=require('./window-layout.cjs');
 
-module.exports=function miniClock({win,state,smoke,show,save,hide,focusItems,canHide,quitting}){
+module.exports=function miniClock({lang,nativeMenu,win,state,smoke,show,save,hide,focusItems,canHide,quitting}){
  let cup,active=false,ready=false,drag=null;
  function bounds(position){
   const shop=win.getBounds();
@@ -19,7 +19,7 @@ module.exports=function miniClock({win,state,smoke,show,save,hide,focusItems,can
   if(x!==current.x||y!==current.y)place(cup,target);
   state.settings.cupPosition={x,y};
  }
- function sync(){if(active&&ready&&!cup.isDestroyed())cup.webContents.send('mug:clock',state.focus)}
+ function sync(){if(active&&ready&&!cup.isDestroyed())cup.webContents.send('mug:clock',{...state.focus,language:lang()})}
  function leave(){
   active=false;drag=null;
   if(cup&&!cup.isDestroyed())cup.hide();
@@ -43,7 +43,7 @@ module.exports=function miniClock({win,state,smoke,show,save,hide,focusItems,can
   if(cup&&!cup.isDestroyed())cup.destroy();
   ready=false;
   try{
-   const w=cup=new BrowserWindow({...bounds(state.settings.cupPosition),title:'街角一杯 · 迷你咖啡钟',icon:path.join(__dirname,'ui','cup.ico'),
+   const w=cup=new BrowserWindow({...bounds(state.settings.cupPosition),title:lang()==='en'?'Corner Cup · Mini Clock':'街角一杯 · 迷你咖啡钟',icon:path.join(__dirname,'ui','cup.ico'),
     frame:false,transparent:true,backgroundColor:'#00000000',show:false,skipTaskbar:true,hasShadow:false,
     alwaysOnTop:state.settings.cupPinned!==false,roundedCorners:false,resizable:false,maximizable:false,
     fullscreenable:false,minimizable:false,webPreferences:{preload:path.join(__dirname,'mini-preload.cjs'),
@@ -61,13 +61,13 @@ module.exports=function miniClock({win,state,smoke,show,save,hide,focusItems,can
  }
  function popup(){
   const pinned=state.settings.cupPinned!==false;
-  Menu.buildFromTemplate([
+  Menu.buildFromTemplate(nativeMenu([
    {label:'打开小店',click:restore},{type:'separator'},...focusItems(),{type:'separator'},
    {label:'咖啡杯置顶',type:'checkbox',checked:pinned,click:item=>{
     state.settings.cupPinned=item.checked;cup.setAlwaysOnTop(item.checked);save();
    }},
    ...(canHide()?[{label:'收进托盘',click:hide}]:[])
-  ]).popup({window:cup});
+  ])).popup({window:cup});
  }
  ipcMain.on('mug:input',(ev,action,x,y)=>{
   if(!cup||cup.isDestroyed()||ev.sender!==cup.webContents||ev.senderFrame?.url!==entry||quitting())return;

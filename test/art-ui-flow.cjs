@@ -2,8 +2,8 @@ const assert=require('node:assert/strict');
 exports.run=async function({E,s,run,click,resize,send,capture,check,wait,win}){
  if(!await run("document.getElementById('panel').hidden"))await click('#back');
  await resize(520,380);const bounds=win.getBounds();await click('#shop-button');await click('[data-shop-tab="unlock"]');
- assert.equal(await run("document.querySelectorAll('.project-card .shop-item [data-art-version=\"0.18.0\"]').length"),7);await capture('19-解锁页-七款场景同源小图');
- await click('[data-shop-tab="decor"]');await click('[data-decor-slot="window"]');assert.equal(await run("document.querySelectorAll('.decor-card .shop-item [data-art-version=\"0.18.0\"]').length"),3);await capture('20-窗边装饰-窗帘与新风铃小图');
+ assert.equal(await run("document.querySelectorAll('.project-card .shop-item [data-art-version=\"0.18.1\"]').length"),7);await capture('19-解锁页-七款场景同源小图');
+ await click('[data-shop-tab="decor"]');await click('[data-decor-slot="window"]');assert.equal(await run("document.querySelectorAll('.decor-card .shop-item [data-art-version=\"0.18.1\"]').length"),3);await capture('20-窗边装饰-窗帘与新风铃小图');
  await click('[data-decor-slot="seat"]');assert.equal(await run("document.querySelectorAll('.decor-card .shop-item image').length"),3);await capture('21-软垫-三款实物缩略图');
  await click('[data-decor-slot="wall"]');await capture('22-墙面-同源小图');assert.deepEqual(win.getBounds(),bounds);await click('#back');
  await resize(320,230);await click('#shop-button');await click('[data-shop-tab="unlock"]');await capture('23-最小窗-解锁小图');assert(await run("(()=>{const p=document.getElementById('panel-content');return p.scrollWidth<=p.clientWidth+1})()"));await click('#back');

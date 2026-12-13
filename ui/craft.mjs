@@ -1,3 +1,4 @@
+import {localize} from './i18n.mjs';
 import {methodName,matchRecipe} from '../recipe-book.mjs';
 import {tasting} from '../engine.mjs';
 const ink='#49252a',ivory='#fff1ca';
@@ -64,6 +65,7 @@ export function bindCraft(f,state,initial,onChange){
   pad.setAttribute('aria-label',titleFor(f)+' · '+action.textContent);
   meter.querySelectorAll('b').forEach((el,i)=>el.classList.toggle('filled',f==='hazel'?i===n-1:i<n));
   meter.classList.toggle('heating',active);taste.disabled=!n||active;
+  for(const node of [get('craft-name'),get('craft-hint'),action,pad])localize(node);
   get('start-over').hidden=!n||done||f==='hazel';
  }
  function heat(){
@@ -128,6 +130,7 @@ function bindFilter(initial,onChange){
   pad.setAttribute('aria-label',action.textContent);
   get('craft-meter').querySelectorAll('b').forEach((el,i)=>el.classList.toggle('filled',i<n));
   get('taste').disabled=n!==3;
+  for(const node of [get('craft-name'),get('craft-hint'),action,pad])localize(node);
   get('start-over').hidden=n===0||n===3;
   onChange(n===3?57:0);
  }

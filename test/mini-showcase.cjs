@@ -1,6 +1,6 @@
 // Run from the desktop project with Electron. gifenc stays in the external preview folder.
 const {app,BrowserWindow,nativeImage}=require('electron'),fs=require('node:fs'),path=require('node:path');
-const root=path.resolve(__dirname,'../../../outputs'),out=path.join(root,'v0.18.0-checks');
+const root=path.resolve(__dirname,'../../../outputs'),out=path.join(root,'v0.18.1-checks');
 fs.mkdirSync(out,{recursive:true});
 app.setPath('userData',path.join(root,'qa-v0172-render'));
 const {GIFEncoder,quantize,applyPalette}=require(path.join(root,'qa-v0172-render/node_modules/gifenc'));

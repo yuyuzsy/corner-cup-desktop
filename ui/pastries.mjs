@@ -41,5 +41,5 @@ export function pastryIcon(id){
  if(!Object.hasOwn(sprites,id))return null;
  const parts=[];const rows=sprites[id];
  rows.forEach((row,y)=>{for(let x=0;x<row.length;){const start=x,k=row[x++];while(row[x]===k)x++;if(palette[k])parts.push('<rect x="'+(start+2)+'" y="'+(y+4)+'" width="'+(x-start)+'" height="1" fill="'+palette[k]+'"/>');}});
- return '<svg class="pixel-art" data-art-version="0.18.0" viewBox="0 0 24 24" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#99603c" d="M1 16h22v3h-3v1H4v-1H1Z"/><path fill="#eed3a1" d="M1 15h22v3H1Z"/><path fill="#fff3cd" d="M3 15h18v2H3Z"/>'+parts.join('')+'</svg>';
+ return '<svg class="pixel-art" data-art-version="0.18.1" viewBox="0 0 24 24" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#99603c" d="M1 16h22v3h-3v1H4v-1H1Z"/><path fill="#eed3a1" d="M1 15h22v3H1Z"/><path fill="#fff3cd" d="M3 15h18v2H3Z"/>'+parts.join('')+'</svg>';
 }

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path');
 exports.run=async function({app,win,E,getState,send,root}){
- const s=getState(),out=path.resolve(root,'../../outputs/v0.18.0-checks');fs.mkdirSync(out,{recursive:true});Object.assign(s,E.newStore());s.cash=10000;s.paused=true;for(const id of ['display','sandwich','takeaway','prep'])E.purchase(s,id);for(const id of ['curtain_green','cushion_moss','poster_sunset'])E.purchase(s,id,'decor');E.selectService(s,'stay');E.selectSnack(s,'cookie');E.createRecipe(s,30,'清晨冰咖');s.seconds=120;
+ const s=getState(),out=path.resolve(root,'../../outputs/v0.18.1-checks');fs.mkdirSync(out,{recursive:true});Object.assign(s,E.newStore());s.cash=10000;s.paused=true;for(const id of ['display','sandwich','takeaway','prep'])E.purchase(s,id);for(const id of ['curtain_green','cushion_moss','poster_sunset'])E.purchase(s,id,'decor');E.selectService(s,'stay');E.selectSnack(s,'cookie');E.createRecipe(s,30,'清晨冰咖');s.seconds=120;
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  s.visitors=['lin','chen','yu'].map((guest,i)=>({key:'fixture-'+guest,guest,employee:i%2?'xiaoman':'ajie',phase:'seat',phaseStart:s.seconds,recipe:s.activeRecipe,snack:'cookie',positive:true,actualMilk:1,takeaway:false}));
  s.collection.jar=145;for(const [i,guest] of ['lin','chen','yu'].entries()){const kind=['flowers','bookmark','postcard'][i];s.collection.pending[guest]={guest,kinds:[kind],count:i+1,money:12*(i+1),firstAt:s.seconds,latest:{kind,guest,takeaway:false,recipe:s.activeRecipe,recipeName:'清晨冰咖'}};}

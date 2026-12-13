@@ -123,3 +123,16 @@ body.focusing .notice{color:#4b352a;font:12px/16px Pixel12,sans-serif}
 .story-latest{display:block;width:100%;text-align:left;background:#e4e6bc;border-left:3px solid #51745b;margin:0 0 6px;color:#37543c}
 @media(max-height:300px){.story-page{padding:4px 8px}.story-page p{padding:3px 0;line-height:15px}.story-page .portrait,.story-page .portrait svg{width:30px;height:30px}.story-next{padding:2px 4px}.story-next button,.bookshelf button{font:10px/14px var(--small);min-height:22px}}
 @media(max-width:385px){.flavor-picks{gap:2px}.flavor-picks button{gap:1px;padding:0 1px}.flavor-picks svg{width:16px;height:18px}}
+
+/* Keep both language names visible at the minimum window width. */
+.lang-picker span{margin-right:auto}
+.lang-picker button{min-width:60px}
+.lang-picker button[aria-pressed=true]{background:var(--green);color:#fff3ce;box-shadow:0 2px var(--green-dark)}
+html:lang(en) .setting-row{flex-wrap:wrap}
+html:lang(en) .setting-row>span{font:10px/14px var(--small)}
+html:lang(en) .recipe-card h2,html:lang(en) .training-choice span{overflow-wrap:anywhere}
+@media(max-width:385px){
+ html:lang(en) .bottom-actions button{flex:1 1 auto}
+ html:lang(en) .flavor-picks button{gap:2px}
+ html:lang(en) #focus-launch svg{width:12px}
+}

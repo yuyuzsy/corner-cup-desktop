@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 exports.run=async function({app,win,E,getState,send,root}){
- const s=getState(),out=path.resolve(root,'../../outputs/v0.18.0-checks/美术');fs.mkdirSync(out,{recursive:true});
+ const s=getState(),out=path.resolve(root,'../../outputs/v0.18.1-checks/美术');fs.mkdirSync(out,{recursive:true});
  const wait=ms=>new Promise(r=>setTimeout(r,ms)),run=code=>win.webContents.executeJavaScript(code),results=[];
  Object.assign(s,E.newStore());s.cash=10000;s.paused=true;s.seconds=120;s.settings.guidance9={welcome:true,reward:true,brew:true,shop:true,skipped:true};E.createRecipe(s,30,'清晨冰咖');s.visitors=[];send();await wait(800);await run('document.fonts.ready');
  async function capture(name,w=403,h=292){win.setBounds({...win.getBounds(),width:w,height:h});send();await wait(180);fs.writeFileSync(path.join(out,name+'.png'),(await win.webContents.capturePage(undefined,{stayHidden:true})).toPNG());}

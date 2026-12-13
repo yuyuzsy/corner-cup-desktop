@@ -50,5 +50,5 @@ export function sceneItemArt(kind){if(cache.has(kind))return cache.get(kind);con
  }else if(['display','takeaway','prep','cup','cookie','sandwich','bag','plant','flowers','drawing','postcard','coin','jar','jar0','jar1','jar2','jar3','parcel_lin','parcel_chen','parcel_yu'].includes(kind)){
   const key=kind.startsWith('jar')?'jar':kind.startsWith('parcel')?'parcel':kind,[w,h]=SIZES[key],zoom=Math.max(w,h)>28?28/Math.max(w,h):Math.max(1,Math.floor(28/Math.max(w,h)));c.translate(16,16);c.scale(zoom);drawProp(c,key,0,Math.floor(h/2),{snack:'cookie',level:kind==='jar'?3:Number(kind.at(-1))||0,guest:kind.split('_')[1]});
  }else return null;
- const result=`<svg class="pixel-art" data-art-version="0.18.0" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">${body||c.parts.join('')}</svg>`;cache.set(kind,result);return result;
+ const result=`<svg class="pixel-art" data-art-version="0.18.1" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">${body||c.parts.join('')}</svg>`;cache.set(kind,result);return result;
 }

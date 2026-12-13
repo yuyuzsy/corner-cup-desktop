@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 exports.run=async ({app,win,mini,command,E,getState,send,root,profile})=>{
- const out=path.join(root,'../../outputs/v0.18.0-checks',process.argv.includes('--qa-live')?'桌面咖啡钟':'迷你咖啡钟');
+ const out=path.join(root,'../../outputs/v0.18.1-checks',process.argv.includes('--qa-live')?'桌面咖啡钟':'迷你咖啡钟');
  fs.mkdirSync(out,{recursive:true});
  const live=process.argv.includes('--qa-live'),s=getState();
  const wait=ms=>new Promise(r=>setTimeout(r,ms)),run=(w,code)=>w.webContents.executeJavaScript(code);
