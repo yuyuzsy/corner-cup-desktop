@@ -1,0 +1,10 @@
+内置 imagegen 局部素材生成记录（v0.10.3）
+
+暖阳窗帘：
+Use case: precise-object-edit. Edit the attached existing cute warm pixel-art cafe background. Add ONLY a pair of cozy golden honey fabric curtains to the large window on the LEFT. These are soft, plush linen curtains with rounded billowing hems, broad irregular folds, shaded fabric volume, and small cocoa-brown tiebacks, matching the room's warm painterly pixel clusters exactly; do NOT draw straight thin stripes, wooden shutters, or flat rectangular panels. Each panel occupies only about 12 percent of the window width; keep the central window and autumn view open. The hanging rail follows the EXISTING sloping upper window beam: high on the far left, lower on the right, and does not cross the glass. Curtains hang vertically, gathered at mid-height and flaring gently at the hem, ending at the existing sill. The right curtain stays inside the window opening; the pendant lamp remains unobscured. Keep the flower pot in front of the left curtain. Preserve the exact image dimensions/aspect, camera, window frame coordinates, original window view, lighting and absolutely ALL furniture, wall prints, stools, coffee machine, register and chair pillow elsewhere. No people, text, interface, other new objects, or redesigned room. The output will be used only as a local window-region patch in the game.
+
+薄荷窗帘：
+Use case: precise-object-edit. In the attached existing pixel-art coffee shop image, recolor ONLY the two golden fabric curtains at the left window into warm muted sage/mint green. Use warm olive-green shadows, soft sage midtones, and warm pale sage highlights. Preserve exactly the same folds, tiebacks, silhouette, hanging rail, pixel texture, light direction and curtain positions. The cocoa-brown tiebacks stay brown. Keep all other pixels and the exact composition, image dimensions and aspect ratio unchanged: window and autumn view, furniture, lamps, wall prints, plant, coffee machine, register, red chair pillow, floors and sunlight. Do not shift any object, add objects or text, or redesign the room. The result will be used as an interchangeable local window-region patch.
+
+运行时只读取各图窗口区域，其他房间部分继续使用原背景。
+

@@ -1,0 +1,7 @@
+缝合像素字体 Fusion Pixel，2026.11.10 发行版。
+作者：TakWolf 及字体包所列上游字体作者。
+上游：https://github.com/TakWolf/fusion-pixel-font
+发行：https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10
+使用 10px、12px proportional zh_hans 的原始 OTF WOFF2 文件；未修改字形或字体内部名称。
+字体采用 SIL Open Font License 1.1，完整许可和上游署名随各 pixel-* 子目录保留。
+12px 用于正文和主要按钮；10px 用于辅助说明、紧凑控件与黑板。无需安装、离线可用。

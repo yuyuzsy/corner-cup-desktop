@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>街角一杯 · 桌面陪伴</title><link rel="icon" href="cup.svg" type="image/svg+xml"><link rel="stylesheet" href="desktop.css"></head>
+<body>
+ <header class="titlebar">
+  <div class="notice" id="notice"><span id="notice-text" role="status" aria-live="polite">街角一杯</span><button id="story-notice" hidden></button><button id="dismiss-notice" hidden aria-label="关闭提示">×</button></div>
+  <nav class="window-actions" aria-label="窗口控制"><button id="focus-launch" type="button" aria-label="开始专注"><svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#71382a" d="M3 4h10v1h2v3h1v4h-2v2h-2v1H4v-1H2v-2H1V7h1V5h1z"/><path fill="#c74f38" d="M4 5h8v1h2v2h1v3h-2v2h-2v1H5v-1H3v-2H2V8h1V6h1z"/><path fill="#ed8050" d="M4 6h7v4H3V8h1z"/><path fill="#fff1bc" d="M4 7h2v1H5v1H4z"/><path fill="#3c6346" d="M3 2h3v1h2V1h2v2h4v1h-3v1h1v1H9V5H7v1H5V5h1V4H4z"/></svg><span>专注</span></button><button id="camera" class="camera-button" aria-label="切换为吧台近景，窗口大小不变">看吧台</button><button id="pin" class="icon-button" aria-label="取消置顶" aria-pressed="true"></button><button id="hide" class="icon-button" aria-label="缩成迷你咖啡钟，点击杯子回到小店"></button><button id="quit" class="icon-button close" aria-label="保存并退出"></button></nav>
+ </header>
+ <main class="workspace">
+  <section class="shop" id="shop" aria-label="正在营业的小店"><div id="scene"></div><span class="paused-label" id="paused-label" hidden>小店休息中</span>
+   <div id="decor-preview" class="decor-preview" aria-label="装修试摆" hidden></div>
+   <section id="focus-bar" hidden aria-label="番茄钟">
+    <strong id="focus-phase" role="status">专注</strong>
+    <canvas id="digits" width="81" height="21" role="timer" aria-label="专注倒计时"></canvas>
+    <div id="focus-track" aria-hidden="true"><i></i></div>
+    <button id="focus-toggle">暂停</button><button id="focus-end">结束</button><button id="focus-shop">看店</button>
+   </section>
+   <nav class="bottom-actions" aria-label="来小店坐坐"><button id="brew-button" data-panel="brew">调一杯</button><button id="menu-button" data-panel="menu">黑板</button><button id="staff-button" data-panel="staff">伙伴</button><button id="shop-button" data-panel="shop">小店</button><button id="notebook-button" data-panel="notebook">手记<span id="reward-dot" hidden>·</span></button><button id="settings-button" data-panel="settings" aria-label="小店设置">设置</button></nav>
+  </section>
+  <section class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+   <header class="panel-head"><button id="back">← 回小店</button><h1 id="panel-title"></h1><span id="panel-running">营业中</span></header>
+   <div id="panel-message" role="status" hidden></div><div class="panel-content" id="panel-content"></div><footer class="panel-actions" id="panel-actions"></footer>
+  </section>
+ </main>
+ <script type="module" src="app.mjs"></script>
+</body></html>

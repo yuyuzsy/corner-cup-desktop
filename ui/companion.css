@@ -1,0 +1,51 @@
+/* v0.7: the resident window is the scene; controls appear on hover/focus. */
+body[data-mode]{position:relative;border-radius:12px;background:#d6d3bc;border-color:#abb39b}
+body[data-mode] .titlebar{position:absolute;inset:0 0 auto;z-index:20;height:30px;padding:0 6px 0 11px;background:linear-gradient(#f4efdedb,#f4efde00);border:0;gap:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+body[data-mode] .titlebar .window-actions{pointer-events:auto;margin-left:auto;background:#f8f2e4ed;border-radius:8px}
+body[data-mode] .titlebar .brand{font-size:10px;font-weight:500;gap:4px;flex:0 1 auto}
+body[data-mode] .brand img{width:17px;height:17px}body[data-mode] .day{font-size:9px}
+body[data-mode]:hover .titlebar,body[data-mode].keyboard-nav:focus-within .titlebar,body[data-mode=expanded] .titlebar{opacity:1;pointer-events:auto}
+body[data-mode] .titlebar .icon-button{width:27px;height:26px}body[data-mode] .icon-button svg{width:16px;height:16px}
+body[data-mode] .workspace{position:absolute;inset:0;display:grid;grid-template-columns:1fr;min-height:0}
+body[data-mode] .shop{position:relative;min-height:0;overflow:hidden}
+body[data-mode] .scene-wrap{position:absolute;inset:0;min-height:0;border:0;background:#d6d4bd;overflow:hidden}
+body[data-mode] #scene{position:absolute;inset:0;height:100%;width:100%}
+body[data-mode] .scene{display:block;width:100%;height:100%}
+body[data-mode] .shop-footer,body[data-mode] .scene-caption{display:none!important}
+body[data-mode] .shop-status{display:none;pointer-events:none}
+body[data-mode].paused .shop-status{display:block;left:8px;top:38px;font-size:10px;background:#fbf5e5e8}
+body[data-mode] .sound{top:auto;bottom:7px;right:8px;z-index:8;opacity:0;background:#f7f2e2e8;width:27px;height:27px}
+body[data-mode]:hover .sound,body[data-mode].keyboard-nav:focus-within .sound{opacity:1}
+body[data-mode] .bottom-actions{position:absolute;z-index:8;left:8px;bottom:7px;width:auto;min-height:28px;padding:2px 3px;border:0;border-radius:8px;background:#f7f2e2ee;gap:2px;opacity:0;transition:opacity .2s;pointer-events:none}
+body[data-mode]:hover .bottom-actions,body[data-mode].keyboard-nav:focus-within .bottom-actions{opacity:1;pointer-events:auto}
+body[data-mode] .bottom-actions button:not(.icon-button){font-size:0;width:29px;height:27px;min-width:0;padding:4px;flex:none;gap:0}
+body[data-mode] .bottom-actions .icon-button{width:29px;height:27px}body[data-mode] .bottom-actions .dot{display:none}
+body[data-mode=expanded] .workspace{inset:30px 0 0;grid-template-columns:minmax(0,1fr) 325px}
+body[data-mode=expanded] .titlebar{background:#f6f2e6}
+body[data-mode=expanded] .panel{border-left:1px solid #c5cdb8;background:#fbf8ee;z-index:10}
+body[data-mode] .panel-head{padding:14px 15px 10px}.panel-head .eyebrow{display:none}.panel-head h1{font-size:17px;margin:0}
+.panel-content{padding:13px 15px}.lead{font-size:11px;line-height:1.75;margin-bottom:12px}.tabs{padding:0 10px 8px}.tabs button{padding:6px;font-size:11px}.card{padding:12px;margin-bottom:10px}.card p{margin:6px 0 10px;font-size:11px}.card h2{font-size:13px}.card small{font-size:10px}.smallprint{font-size:10px}.person-title{gap:8px}.person-title .portrait{width:32px;height:32px}.ledger b{font-size:18px}.ledger{grid-template-columns:repeat(3,1fr)}.ledger span{font-size:9px}
+.world-controls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.world-button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border-radius:12px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;-webkit-app-region:no-drag}
+.world-button svg{width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 2px 2px #4c553b25)}
+.world-button.hotspot{background:transparent;border:1px solid transparent;opacity:0}
+.world-button.hotspot:hover,.world-button.hotspot:focus-visible{opacity:1;background:#fff7d428;border-color:#f8edcba8}
+.world-button.collectible{z-index:4;transition:filter .15s,scale .15s}
+.world-button.collectible:hover{background:#fff8dc65;scale:1.12;filter:drop-shadow(0 0 5px #ffe4a3)}
+.world-button.collectible:focus-visible{outline:2px solid #b68b49;background:#fff3cb99}
+.arrived{animation:land .45s ease-out 1}
+.scene-bubble{position:absolute;transform:translate(-50%,0);border-radius:8px;padding:5px 8px;pointer-events:none;background:#fff8e4ed;color:#756e51;font-size:10px;white-space:nowrap;box-shadow:0 1px 5px #665d3c15}
+.scene-bubble[hidden]{display:none}
+.pickup-card{position:absolute;z-index:12;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 13px 8px 8px;border:1px solid #d5dac3;border-radius:12px;background:#fff9eaf5;box-shadow:0 3px 20px #46513a1a;max-width:95%;width:max-content;animation:card-in .25s ease-out}
+.pickup-card>svg{width:38px;height:38px;flex-shrink:0}.pickup-card strong{display:block;font-size:11px;font-weight:500;line-height:1.5}.pickup-card span{display:block;font-size:10px;color:#8b896d;margin-top:3px}
+.pickup-fly{position:absolute;width:44px;height:44px;z-index:11;pointer-events:none;transition:transform .75s ease-out,opacity .75s}.pickup-fly svg{width:100%;height:100%}.pickup-fly.fly{transform:translate(-35px,-80px) scale(.25) rotate(-8deg);opacity:0}
+.income{position:absolute;pointer-events:none;z-index:3;font-size:11px;color:#4f704b;background:#f8f2dcbe;border-radius:6px;padding:3px 6px;animation:income 1.7s ease-out forwards}
+.scene .actor{transition:transform 1s linear,opacity .8s}.scene .actor.leaving{opacity:.45}.scene .actor.seated .legs{visibility:hidden}.scene .actor.seated .held-cup{animation:sip 7s ease-in-out infinite;transform-origin:20px 20px}.scene .brewing .right-arm,.scene .practicing .right-arm{animation:pour 2s ease-in-out infinite;transform-origin:20px 27px}.scene .practicing .held-cup{animation:sip 3s ease-in-out infinite}.scene .milk-stream{opacity:0}.scene.making .milk-stream{animation:milk 2s ease-in-out infinite}.scene .cheerful .sway{animation:wave .7s ease-in-out 2}.paused .scene *{animation-play-state:paused!important}
+.gift-collection{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 16px}.gift-tile{text-align:center;background:#f0eddf;border-radius:9px;padding:7px 3px}.gift-tile svg{display:block;margin:auto;width:45px;height:45px}.gift-tile small{font-size:9px}.gift-tile.empty-gift{opacity:.35}.gift-card-art{width:46px;height:46px;flex-shrink:0}.gift-card-art svg{width:100%;height:100%}.brew-hint{margin:7px 0;font-size:9px;line-height:1.6}.tasting{padding:10px;margin:9px 0}.tasting p{font-size:11px}.toast{bottom:42px;font-size:11px}.field{font-size:11px}.hint-box{font-size:10px;padding:11px;line-height:1.8}
+@keyframes land{from{transform:translate(-50%,-80%);opacity:0}70%{transform:translate(-50%,-45%)}to{transform:translate(-50%,-50%);opacity:1}}
+@keyframes card-in{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@keyframes income{0%{opacity:0;translate:0 6px}20%{opacity:1}80%{opacity:1}100%{opacity:0;translate:0 -10px}}
+@keyframes sip{0%,30%,100%{translate:0 0;rotate:0deg}40%,60%{translate:-9px -16px;rotate:-15deg}}
+@keyframes pour{50%{rotate:-16deg}}@keyframes milk{0%,30%,100%{opacity:0}40%,70%{opacity:1}}@keyframes wave{50%{rotate:-5deg;translate:0 -4px}}
+@media(max-width:450px){body[data-mode] .titlebar .day{display:none}body[data-mode] .brand{letter-spacing:0;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.pickup-fly{display:none}.scene *, .arrived,.income,.pickup-card{animation:none!important;transition:none!important}}

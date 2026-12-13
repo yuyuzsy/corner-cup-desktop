@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {viewport,project,hitBox,rewardQueue} from '../ui/viewport.mjs';
+import L from '../window-layout.cjs';
+import {newStore,advance,collect} from '../engine.mjs';
+test('连续缩放不切换视角，完整店铺始终在视口内',()=>{for(let w=320;w<=800;w+=4)for(const h of [172,214,262,352,500]){const v=viewport(w,h,'full');assert(v.x<=0&&v.y<=0);assert(v.x+v.width>=320-1e-8&&v.y+v.height>=200-1e-8);const a=project(v,0,0),b=project(v,320,200);assert(a[0]>=-1e-8&&a[1]>=-1e-8&&b[0]<=w+1e-8&&b[1]<=h+1e-8);}});
+test('吧台镜头只由玩家选择，任意纵横比保留其完整范围',()=>{for(const [w,h] of [[316,172],[406,216],[516,322],[796,260]]){const v=viewport(w,h,'bar');assert(v.x<=96+1e-8&&v.y<=44+1e-8);assert(v.x+v.width>=320-1e-8&&v.y+v.height>=193-1e-8);}});
+test('点击区四边均在场景里，包括右侧收银台和心意台',()=>{for(const camera of ['full','bar'])for(const [w,h] of [[316,172],[406,216],[516,322]]){const v=viewport(w,h,camera);for(const [x,y] of [[130,104],[166,110],[199,85],[244,85],[284,96],[310,105],[290,146],[302,159]]){const b=hitBox(v,w,h,x,y,28,30,26);assert(b.x>=0&&b.y>=0&&b.x+b.width<=w+1e-8&&b.y+b.height<=h+1e-8);}}});
+test('v0.8 偏好迁移保留自定窗口、配方、现金和学习，只补新偏好',()=>{const s=newStore();s.settings.bounds={x:100,y:80,width:410,height:274};s.settings.mode='compact';const copy=structuredClone(s);L.upgradePreferences(s);assert.deepEqual(s.settings.bounds,copy.settings.bounds);assert.equal(s.cash,copy.cash);assert.deepEqual(s.employees,copy.employees);assert.deepEqual(s.recipes,copy.recipes);assert.equal(s.settings.camera,'full');assert.equal(s.settings.guidance9.welcome,false);});
+test('只有明确尺寸预设调用 setBounds；非法旧 expanded 请求被拒绝',()=>{const b={x:200,y:90,width:410,height:274},calls=[],w={getBounds:()=>b,setBounds:v=>calls.push(v)},a={x:0,y:0,width:1423,height:760};assert.equal(L.resizeToPreset(w,'expanded',a),false);assert.equal(calls.length,0);assert(L.resizeToPreset(w,'small',a));assert.deepEqual(calls[0],{...b,width:320,height:230});});
+test('心意台仅改变展示顺序，每次领取对应真实物件且不丢剩余奖励',()=>{const s=newStore();advance(s,500);const expected=s.collection.jar+Object.values(s.collection.pending).reduce((n,p)=>n+p.money,0),cash=s.cash;let n=0;while(rewardQueue(s).length){const q=rewardQueue(s),r=collect(s,q[0].target);assert(r.pickup);assert(++n<20);}assert.equal(s.cash-cash,expected);assert.equal(rewardQueue(s).length,0);});
+test('Windows 缩放额外边缘不会在重复恢复窗口时累积尺寸',()=>{const saved={x:953,y:326,width:410,height:274};for(let restart=0;restart<5;restart++){let actual={...saved,width:saved.width+5,height:saved.height+4};const win={getBounds:()=>({...actual}),setBounds:r=>{actual={...r,width:r.width+2,height:r.height+1};}};assert.deepEqual(L.place(win,saved,true),saved);}});
+

@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Pixel12;src:url('../ui/assets/fonts/pixel-12/fusion-pixel-12px-proportional-zh_hans.otf.woff2')}</style><canvas width="820" height="208"></canvas>
+<script type="module">
+import {paintMug} from '../ui/mini-art.mjs';
+import {countdown} from '../clock.mjs';
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),mug=document.createElement('canvas');
+mug.width=60;mug.height=54;
+const sprite=mug.getContext('2d');
+const entries=[['日常时钟','idle'],['专注中','work'],['休息中','rest'],['已暂停','work'],['专注完成','done']];
+await document.fonts.load('24px Pixel12');
+ctx.imageSmoothingEnabled=false;
+const draw=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+function frame(n){
+ draw(0,0,820,208,'#fff2d6');
+ for(const y of [0,196]){
+  draw(0,y,820,12,'#f3d9ac');
+  for(let x=0;x<820;x+=20){
+   draw(x,y,10,12,'#e7bd86');draw(x+10,y+6,10,6,'#efca98');draw(x,y+6,10,6,'#dca571');
+  }
+ }
+ for(const y of [14,192])draw(0,y,820,2,'#e3b87d');
+ for(let i=0;i<5;i++){
+  const [label,phase]=entries[i];
+  const x=90+160*i;
+  const seconds=Math.floor(n/5);
+  const values=['09:25',countdown((718-seconds)*1000),countdown((186-seconds)*1000),'15:38','09:50'];
+  const progress=[0,1-(718-seconds)/1500,1-(186-seconds)/300,1-938/1500,1];
+  paintMug(sprite,values[i],phase,i===3,n,false,progress[i]);
+  draw(x-36,135,72,5,'#edd3a9');draw(x-46,136,92,3,'#edd3a9');
+  ctx.drawImage(mug,x-54,30,120,108);
+  ctx.fillStyle=['#643e33','#ae342c','#246251','#63407e','#96501b'][i];
+  ctx.font='24px Pixel12';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x,164);
+ }
+ return canvas.toDataURL('image/png').split(',')[1];
+}
+window.frame=frame;
+</script>
